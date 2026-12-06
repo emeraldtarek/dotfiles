@@ -648,13 +648,20 @@ export TG_DEPENDENCY_FETCH_OUTPUT_FROM_STATE=true
 # ── Remote dev over SSH (VPS) ─────────────────────────────────────
 # nvim/tmux/Claude run on the VPS; these run on the CLIENT (this Mac) and pipe
 # the VPS's dev ports back to your local localhost — the nvim equivalent of
-# VS Code's automatic port forwarding. Companion to the `dev` host in
-# ~/.ssh/config (set HostName/User in ~/.ssh/config.local). Harmless on the VPS.
+# VS Code's automatic port forwarding. Companion to the `dev` (LAN) and
+# `dev-ts` (Tailscale) hosts in ~/.ssh/config (set HostName/User in
+# ~/.ssh/config.local). Harmless on the VPS.
+
+# Which ssh alias reaches the dev box right now: `dev-ts` while Tailscale runs
+# on this Mac (works from anywhere), `dev` (the LAN) otherwise. Chosen here
+# rather than with `Match exec` in ~/.ssh/config because et parses that file
+# itself and ignores Match lines. Every helper below defaults to this.
+_dev_host() { if tailscale status &>/dev/null; then print dev-ts; else print dev; fi; }
 
 # Connect to the VPS dev session over Eternal Terminal (survives drops/roaming,
 # TCP so it slips through travel networks). Falls back to plain ssh.
 dev() {
-    local host=${1:-dev}
+    local host=${1:-$(_dev_host)}
     if command -v et &>/dev/null; then et "$host"; else ssh "$host"; fi
 }
 
@@ -665,17 +672,17 @@ _dev_master() { ssh -O check "$1" 2>/dev/null || ssh -fN "$1"; }
 # master — no reconnect, your tmux/nvim/ET session is untouched.
 #   fwd 3000     ·     unfwd 3000     ([host] defaults to `dev`)
 fwd() {
-    local p=$1 h=${2:-dev}
+    local p=$1 h=${2:-$(_dev_host)}
     _dev_master "$h" && ssh -O forward -L "${p}:localhost:${p}" "$h" && print "→ localhost:$p"
 }
-unfwd() { ssh -O cancel -L "${1}:localhost:${1}" "${2:-dev}" && print "✗ localhost:${1}"; }
+unfwd() { ssh -O cancel -L "${1}:localhost:${1}" "${2:-$(_dev_host)}" && print "✗ localhost:${1}"; }
 
 # Auto-forwarder: poll the VPS for listening dev ports and forward each new one
 # automatically (and drop forwards when the server stops). Run it once in a
 # spare local terminal tab and leave it — every `npm run dev` / compose port
 # just appears on your Mac's localhost.   dev-forward [host] [low] [high]
 dev-forward() {
-    local host=${1:-dev} lo=${2:-3000} hi=${3:-9999}
+    local host=${1:-$(_dev_host)} lo=${2:-3000} hi=${3:-9999}
     typeset -A on
     _dev_master "$host" || { print "can't reach $host"; return 1; }
     trap 'for p in ${(k)on}; do ssh -O cancel -L "${p}:localhost:${p}" "$host" 2>/dev/null; done; print "\n✗ tore down forwards"; return 0' INT TERM HUP
@@ -709,7 +716,7 @@ share() { cloudflared tunnel --url "http://localhost:${1:-3000}"; }
 #   clip            → /home/tarek/.clip/clip-2026….png  (path on your clipboard)
 clip() {
     command -v pngpaste >/dev/null || { print "pngpaste missing → brew install pngpaste"; return 1; }
-    local host=${1:-dev}
+    local host=${1:-$(_dev_host)}
     local tmp; tmp=$(mktemp -t clip).png
     pngpaste "$tmp" 2>/dev/null || { rm -f "$tmp"; print "no image on clipboard (⌘⇧⌃4 to grab one)"; return 1; }
     _dev_master "$host" || { rm -f "$tmp"; print "can't reach $host"; return 1; }

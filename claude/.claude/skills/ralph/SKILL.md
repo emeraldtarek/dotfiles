@@ -1,6 +1,6 @@
 ---
 name: ralph
-description: Run an AFK RALPH loop in a Docker sandbox — iterates over GitHub issues or a prompt file, implements tasks, commits with RALPH: prefix. Use when user says "ralph", "AFK loop", "run ralph", or wants autonomous Docker-sandboxed development.
+description: 'Run an AFK RALPH loop in a Docker sandbox — iterates over GitHub issues or a prompt file, implements tasks, commits with RALPH: prefix. Use when user says "ralph", "AFK loop", "run ralph", or wants autonomous Docker-sandboxed development.'
 ---
 
 # RALPH — AFK Docker Sandbox Loop

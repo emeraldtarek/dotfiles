@@ -94,6 +94,12 @@ not vendored, because its skills read the reviewer agents and templates bundled 
 the plugin. Commands are `/egm:egm-brainstorm`, `/egm:egm-draft`, `/egm:egm-review`,
 `/egm:egm-resolve`, `/egm:egm-review-loop`, `/egm:egm-bootstrap` and `/egm:egm-drift-report`.
 
+**brag.** [latent-spaces/brag](https://github.com/latent-spaces/brag) is installed as the
+`brag@brag` plugin. It turns the current project into a short launch video. Run `/brag`
+in a project and the output lands in `brag-output/`. On Opus 5.5 it uses `/brag-slim`;
+`/brag --full` runs the Hyperframes version. It needs Node 22+ and `ffmpeg` (both
+installed by `install.sh`).
+
 **DuckDB.** Three plugins. Two come from the `duckdb-dialect` marketplace
 ([duckdb/duckdb-claude-plugin](https://github.com/duckdb/duckdb-claude-plugin)), and
 one from `claude-plugins-official`:

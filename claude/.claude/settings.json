@@ -1,4 +1,7 @@
 {
+  "env": {
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
+  },
   "permissions": {
     "deny": [
       "Read(**/.env)",
@@ -20,19 +23,8 @@
       "Bash(*from_keychain*)"
     ]
   },
-  "model": "opus",
+  "model": "fable",
   "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"$HOME\"/.claude/hooks/block-dangerous-git.sh"
-          }
-        ]
-      }
-    ],
     "PostToolUse": [
       {
         "matcher": "Bash|Read|WebFetch",
@@ -70,6 +62,9 @@
     "internal-tooling@adadvisor-internal": true,
     "egm@egm": true,
     "elevenlabs@elevenlabs": true,
+    "brag@brag": true,
+    "openseo@openseo": true,
+    "shopify-ai-toolkit@claude-plugins-official": true,
     "duckdb-dialect@duckdb-dialect": true,
     "duckdb-results@duckdb-dialect": true,
     "duckdb-skills@claude-plugins-official": true
@@ -129,6 +124,18 @@
         "repo": "elevenlabs/plugin"
       }
     },
+    "brag": {
+      "source": {
+        "source": "github",
+        "repo": "latent-spaces/brag"
+      }
+    },
+    "openseo": {
+      "source": {
+        "source": "github",
+        "repo": "every-app/open-seo"
+      }
+    },
     "duckdb-dialect": {
       "source": {
         "source": "github",
@@ -140,6 +147,12 @@
   "modelSettings": {
     "claude-opus-5-5": {
       "effortLevel": "xhigh"
+    },
+    "claude-fable-5-1": {
+      "effortLevel": "xhigh"
+    },
+    "claude-fable-5-2": {
+      "effortLevel": "medium"
     }
   },
   "tui": "fullscreen",
@@ -147,6 +160,7 @@
   "skipWorkflowUsageWarning": true,
   "editorMode": "vim",
   "autoCompactEnabled": true,
+  "switchModelsOnFlag": false,
   "agentPushNotifEnabled": true,
   "voiceEnabled": true
 }

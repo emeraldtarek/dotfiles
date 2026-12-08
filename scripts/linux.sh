@@ -21,7 +21,8 @@ sudo apt-get install -y --no-install-recommends \
     build-essential \
     software-properties-common \
     unzip \
-    fontconfig
+    fontconfig \
+    ffmpeg
 
 # ── Neovim (tarball from GitHub releases) ─────────────────────────
 # PPA is stuck on 0.9.x; tarball gives latest stable with no deps

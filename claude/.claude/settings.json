@@ -1,6 +1,7 @@
 {
   "env": {
-    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
+    "INTERNAL_TOOLING_DISABLE_GIT_GUARDRAIL": "1"
   },
   "permissions": {
     "deny": [
